@@ -2,5 +2,5 @@
 	"watch": ["src"],
 	"ext": ".ts,.js",
 	"ignore": [],
-	"exec": "yarn run build && npx ts-node ./src/index.ts"
+	"exec": "pnpm --filter nanoservice-ts-runner run build"
 }
