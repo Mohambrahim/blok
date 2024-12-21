@@ -1,3 +1,4 @@
+#! /usr/bin/env node
 import { Command, type OptionValues } from "commander";
 import { createNode } from "./commands/create/node.js";
 import { createProject } from "./commands/create/project.js";
