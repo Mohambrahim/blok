@@ -3,9 +3,27 @@ export const inputSchema = {
 	title: "Generated schema for Root",
 	type: "object",
 	properties: {
-		file_path: {
+		title: {
+			type: "string",
+		},
+		index_html: {
+			type: "string",
+		},
+		scripts: {
+			type: "string",
+		},
+		react_app: {
+			type: "string",
+		},
+		styles: {
+			type: "string",
+		},
+		root_element: {
+			type: "string",
+		},
+		metas: {
 			type: "string",
 		},
 	},
-	required: ["file_path"],
+	required: ["react_app"],
 };
