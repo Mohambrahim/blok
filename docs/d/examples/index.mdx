@@ -1,92 +1,47 @@
 ---
-title: Introduction to Examples
+title: Examples Overview
 ---
 
-# Introduction to Nanoservice-ts Examples
+# Nanoservice-ts Examples
 
-This section provides a guide to understanding and running the example workflows and nodes included in the Nanoservice-ts starter project. These examples showcase various features and integrations, providing practical demonstrations of the platform's capabilities.
+Welcome to the Nanoservice-ts examples section! Here, you will find a collection of practical examples demonstrating how to use Nanoservice-ts to build various types of applications and implement common patterns. Each example is designed to be a hands-on guide, complete with explanations and code snippets.
 
 ## Getting Started with Examples
 
-When you create a new project using the `nanoctl` CLI, you have the option to include these examples:
+Most examples are structured as self-contained projects or can be easily integrated into a standard Nanoservice-ts project created with `nanoctl`.
 
-```bash
-npx nanoctl@latest create project
-```
+To run these examples, you will generally need:
 
-During the setup, when prompted "Install the examples?", choose **YES**.
+1.  A Nanoservice-ts project set up (see [First Steps](../introduction/first-steps.mdx)).
+2.  The `nanoctl` CLI tool.
+3.  Any specific dependencies mentioned in the individual example (e.g., database clients, external API keys if applicable).
 
-This generates a project structure that includes:
+Typically, you can clone the main Nanoservice-ts repository or a dedicated examples repository if available. Each example might have its own subdirectory with `nodes/`, `workflows/`, and a `README.md` or be part of a larger collection.
 
-- **Example Workflows:** Located in `workflows/json/`.
-- **Example Nanoservices (Nodes):** Located in `src/nodes/examples/`.
-- **Infrastructure:** A PostgreSQL Docker setup in `src/nodes/examples/infra/`.
-- **Development Server:** Ready to run with `npm run dev`.
+## Available Examples
 
-## Environment Configuration
+Here is a list of the examples covered in this documentation. Click on each link to explore the detailed guide:
 
-Before running the examples, ensure your environment is configured correctly:
+*   **[API Call](./api-call.mdx)**: Demonstrates how to make external API calls from a Nanoservice workflow, fetch data, and process the response.
+*   **[Routing Logic](./routing.mdx)**: Shows how to implement conditional routing within a workflow, directing the flow based on input data or results from previous nodes (e.g., "Cat Facts vs. Country Info" type of decision).
+*   **[Single Page UI](./single-page-ui.mdx)**: Illustrates how to use a UI Node to return simple HTML or a basic user interface directly from a Nanoservice workflow.
+*   **[Database Smart Query (DB Manager)](./db-manager.mdx)**: An advanced example showcasing dynamic database query generation and execution, potentially integrating with an AI model to interpret natural language queries.
+*   **[AI Workflow Documentation Generator](./workflow-docs.mdx)**: Demonstrates using Nanoservice-ts, possibly with AI capabilities, to automatically generate documentation for existing workflows.
+*   **[AI Dashboard Generator](./dashboard-generator.mdx)**: An example of creating dynamic dashboards, potentially leveraging AI to configure or populate the dashboard based on data or user input.
+*   **[Base64 to PDF](./base64-pdf.mdx)**: A utility-focused example showing how to convert Base64 encoded strings into PDF files within a workflow.
+*   **[Feedback UI](./feedback-ui.mdx)**: An example of building a simple feedback collection mechanism, possibly involving a UI Node and data storage.
+*   **[Mastra Agent](./mastra-agent.mdx)**: Showcases integration with an AI agent framework (Mastra), allowing workflows to leverage complex AI reasoning and actions.
+*   **[PostgreSQL Query](./postgres-query.mdx)**: A straightforward example of connecting to a PostgreSQL database and executing queries.
 
-1.  **`.env.local` File:** The CLI creates this file. You need to add or verify the following variables (especially if using examples that require them):
-    ```dotenv
-    OPENAI_API_KEY=your_openai_key # Required for AI examples
-    POSTGRESQL_PASSWORD=example    # Default for the example DB
-    POSTGRESQL_USER=postgres       # Default for the example DB
-    POSTGRESQL_HOST=localhost      # Default for the example DB
-    POSTGRESQL_DB=dvdrental        # Default for the example DB
-    POSTGRESQL_PORT=5432           # Default for the example DB
-    ```
-2.  **Start Example Database:** Many examples use the provided PostgreSQL database. Start it using Docker Compose:
-    ```bash
-    cd src/nodes/examples/infra # Navigate to the infra directory
-    docker-compose up -d        # Start the database in detached mode
-    ```
-3.  **Start Development Server:** Run the local server from your project root:
-    ```bash
-    npm run dev
-    ```
+## How to Use This Section
 
-## Understanding Workflow + Nanoservice Architecture
+1.  **Browse the list**: Find an example that matches a pattern or problem you are trying to solve.
+2.  **Read the overview**: Each example page will start with a description of its purpose and what it demonstrates.
+3.  **Examine the code**: Review the Node implementations (`index.ts` and `node.json`) and the Workflow definitions (`workflow.json`).
+4.  **Follow setup instructions**: If there are specific setup steps (e.g., installing dependencies, setting environment variables), make sure to follow them.
+5.  **Run the example**: Execute the workflow as described, usually by starting the Nanoservice runner and triggering it (e.g., via an HTTP request).
+6.  **Experiment**: Modify the example code to better understand its workings or to adapt it to your own needs.
 
-Workflows (`workflows/json/*.json`) orchestrate how nodes are triggered and executed.
+These examples are intended to be a starting point. We encourage you to build upon them and explore the full potential of Nanoservice-ts.
 
-- **Trigger:** Defines how the workflow starts (e.g., an HTTP request).
-- **Steps:** An array defining the sequence of nodes to execute.
-- **Nodes:** Configuration for each specific node instance used in the steps.
-
-**Connecting Workflows to Code:**
-
-1.  **Workflow Step:** Look at the `steps` array in a workflow JSON file. Each step has a `node` property (e.g., `"node": "postgres-query"`).
-2.  **Node Registration:** This `node` name corresponds to a key in the `nodes` object defined in `src/Nodes.ts`.
-3.  **Node Implementation:** The `src/Nodes.ts` file imports the actual Node class (e.g., `import PostgresQuery from "./nodes/examples/postgres-query";`) and maps the registered name to an instance (`"postgres-query": new PostgresQuery()`).
-
-This allows you to trace the execution flow from the workflow definition to the specific TypeScript code being executed.
-
-## Understanding the `ctx` (Context) Object
-
-The `ctx` object is crucial as it carries state and data throughout a workflow's execution, passed from one node to the next.
-
-Key properties include:
-
-- **`ctx.request`:** Contains details about the initial trigger, especially for HTTP triggers (e.g., `ctx.request.body`, `ctx.request.query`, `ctx.request.headers`).
-- **`ctx.response.data`:** Holds the data returned by the *previously* executed node in the workflow sequence.
-- **`ctx.vars`:** A general-purpose object for storing temporary values that need to be passed between steps *within the same workflow execution*. To populate `ctx.vars` from a node's output, you must set `"set_var": true` for that node's configuration within the workflow's `nodes` section.
-
-## Viewing Examples in the Browser
-
-Once the development server is running (usually on `http://localhost:4000`), you can access the example workflows that have an HTTP trigger directly via your browser.
-
-The URL path corresponds to the workflow's filename (without the `.json` extension).
-
-**Example:**
-
-- **Workflow File:** `workflows/json/workflow-docs.json`
-- **Browser URL:** `http://localhost:4000/workflow-docs`
-
-Similarly:
-
-- `db-manager.json` -> `http://localhost:4000/db-manager`
-- `dashboard-gen.json` -> `http://localhost:4000/dashboard-gen`
-- `feedback.json` -> `http://localhost:4000/feedback`
-
-Explore the different example pages linked in the sidebar to see these concepts in action!
+If you have an idea for a new example or want to contribute, please check our [Contributing Guide](../community/contributing.mdx) (placeholder for actual link if it exists, or link to GitHub issues).

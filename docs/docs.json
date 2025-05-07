@@ -16,120 +16,60 @@
           {
             "group": "Introduction",
             "pages": [
-              "d/introduction/welcome",
               "d/introduction/overview",
-              "d/introduction/nanoservices-concept",
-              "d/introduction/nanoservices-microservices-monoliths",
-              "d/introduction/atomic-computing-and-nanoservices",
               "d/introduction/first-steps",
-              "d/introduction/installation"
+              "d/introduction/workflows",
+              "d/introduction/nodes",
+              "d/introduction/context",
+              "d/introduction/triggers"
             ]
           },
           {
-            "group": "Quickstart",
+            "group": "Fundamentals",
             "pages": [
-              "d/quickstart"
+              "d/fundamentals/overview",
+              "d/fundamentals/architecture-comparison",
+              "d/fundamentals/atomic-vs-nanoservice",
+              "d/fundamentals/http",
+              "d/fundamentals/grpc",
+              "d/fundamentals/mcp-server"
             ]
           },
           {
-            "group": "Getting Started",
+            "group": "CLI",
             "pages": [
-              {
-                "group": "Initialization",
-                "pages": [
-                  "d/getting-started/nanoctl",
-                  "d/getting-started/templates"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Core Concepts",
-            "pages": [
-              "d/core-concepts/overview",
-              {
-                "group": "Nodes",
-                "pages": [
-                  "d/core-concepts/nodes",
-                  "d/core-concepts/nodes-built-in"
-                ]
-              },
-              {
-                "group": "Workflows",
-                "pages": [
-                  "d/core-concepts/workflows",
-                  "d/core-concepts/executing-workflows"
-                ]
-              },
-              "d/core-concepts/trigger",
-              "d/core-concepts/context",
-              "d/core-concepts/configuration",
-              "d/core-concepts/project-structure",
-              "d/core-concepts/nanoctl"
-            ]
-          },
-          {
-            "group": "Advanced",
-            "pages": [
-              {
-                "group": "Database & Storage",
-                "pages": [
-                  "d/advanced/database-integration",
-                  "d/advanced/file-handling"
-                ]
-              },
-              {
-                "group": "Error Handling & Debugging",
-                "pages": [
-                  "d/advanced/error-handling",
-                  "d/advanced/logging"
-                ]
-              },
-              {
-                "group": "External Integrations",
-                "pages": [
-                  "d/advanced/external-api-integration",
-                  "d/advanced/user-interface-integration"
-                ]
-              },
-              {
-                "group": "Performance & Optimization",
-                "pages": [
-                  "d/advanced/asynchronous-operations",
-                  "d/advanced/caching"
-                ]
-              },
-              {
-                "group": "Quality & Testing",
-                "pages": [
-                  "d/advanced/validation",
-                  "d/advanced/testing-strategies"
-                ]
-              },
-              "d/advanced/multi-runtime-workflows",
-              "d/advanced/deployment",
-              "d/advanced/monitoring-observability"
-            ]
-          },
-          {
-            "group": "Security",
-            "pages": [
-              "d/security/authentication-and-authorization",
-              "d/security/input-validation",
-              "d/security/secrets-management",
-              "d/security/rate-limiting"
+              "d/cli/overview",
+              "d/cli/project",
+              "d/cli/nodes",
+              "d/cli/workflows",
+              "d/cli/login",
+              "d/cli/build",
+              "d/cli/deploy"
             ]
           },
           {
             "group": "Examples",
             "pages": [
               "d/examples/index",
-              "d/examples/base64-pdf",
-              "d/examples/dashboard-generator",
+              "d/examples/api-call",
+              "d/examples/routing",
+              "d/examples/single-page-ui",
               "d/examples/db-manager",
+              "d/examples/workflow-docs",
+              "d/examples/dashboard-generator",
+              "d/examples/base64-pdf",
               "d/examples/feedback-ui",
-              "d/examples/postgres-query",
-              "d/examples/workflow-docs"
+              "d/examples/mastra-agent",
+              "d/examples/postgres-query"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "d/deployment/index",
+              "d/deployment/deskree-serverless",
+              "d/deployment/aws-lambda",
+              "d/deployment/gcp-cloud-run"
             ]
           }
         ]
@@ -140,16 +80,13 @@
           {
             "group": "Overview",
             "pages": [
-              "c/overview/architecture",
+              "c/overview/architecture", 
               "c/overview/how-to-contribute"
             ]
           },
           {
             "group": "Core",
-            "pages": [
-              "c/core/runner",
-              "c/core/shared"
-            ]
+            "pages": ["c/core/runner", "c/core/shared"]
           },
           {
             "group": "Extensions",
@@ -161,15 +98,11 @@
           },
           {
             "group": "DevTools",
-            "pages": [
-              "c/devtools/index"
-            ]
+            "pages": ["c/devtools/index"]
           },
           {
             "group": "Migration Guides",
-            "pages": [
-              "c/migration-guides/index"
-            ]
+            "pages": ["c/migration-guides/index"]
           }
         ]
       },
@@ -179,71 +112,61 @@
           {
             "group": "References",
             "pages": [
-              "/docs/ref/README",
-              {
-                "group": "Api",
-                "pages": [
-                  "/docs/ref/api/cli-commands",
-                  "/docs/ref/api/core-utility-nodes",
-                  "/docs/ref/api/runner",
-                  "/docs/ref/api/shared",
-                  "/docs/ref/api/workflow-schema"
-                ]
-              },
+              "/ref/README",
               {
                 "group": "Runner",
                 "pages": [
-                  "/docs/ref/runner/src/README",
-                  "/docs/ref/runner/src/classes/Configuration",
-                  "/docs/ref/runner/src/classes/ConfigurationResolver",
-                  "/docs/ref/runner/src/classes/DefaultLogger",
-                  "/docs/ref/runner/src/classes/LocalStorage",
-                  "/docs/ref/runner/src/classes/NanoService",
-                  "/docs/ref/runner/src/classes/NanoServiceResponse",
-                  "/docs/ref/runner/src/classes/NodeMap",
-                  "/docs/ref/runner/src/classes/ResolverBase",
-                  "/docs/ref/runner/src/classes/Runner",
-                  "/docs/ref/runner/src/classes/RunnerSteps",
-                  "/docs/ref/runner/src/classes/TriggerBase",
-                  "/docs/ref/runner/src/interfaces/INanoServiceResponse",
-                  "/docs/ref/runner/src/interfaces/JsonLikeObject",
-                  "/docs/ref/runner/src/interfaces/ParamsDictionary",
-                  "/docs/ref/runner/src/type-aliases/Average",
-                  "/docs/ref/runner/src/type-aliases/Condition",
-                  "/docs/ref/runner/src/type-aliases/Conditions",
-                  "/docs/ref/runner/src/type-aliases/Config",
-                  "/docs/ref/runner/src/type-aliases/Flow",
-                  "/docs/ref/runner/src/type-aliases/GlobalOptions",
-                  "/docs/ref/runner/src/type-aliases/Inputs",
-                  "/docs/ref/runner/src/type-aliases/Node",
-                  "/docs/ref/runner/src/type-aliases/Properties",
-                  "/docs/ref/runner/src/type-aliases/Targets",
-                  "/docs/ref/runner/src/type-aliases/Trigger",
-                  "/docs/ref/runner/src/type-aliases/TriggerHttp",
-                  "/docs/ref/runner/src/type-aliases/TriggerResponse",
-                  "/docs/ref/runner/src/type-aliases/Triggers"
+                  "/ref/runner/src/README",
+                  "/ref/runner/src/classes/Configuration",
+                  "/ref/runner/src/classes/ConfigurationResolver",
+                  "/ref/runner/src/classes/DefaultLogger",
+                  "/ref/runner/src/classes/LocalStorage",
+                  "/ref/runner/src/classes/NanoService",
+                  "/ref/runner/src/classes/NanoServiceResponse",
+                  "/ref/runner/src/classes/NodeMap",
+                  "/ref/runner/src/classes/ResolverBase",
+                  "/ref/runner/src/classes/Runner",
+                  "/ref/runner/src/classes/RunnerSteps",
+                  "/ref/runner/src/classes/TriggerBase",
+                  "/ref/runner/src/interfaces/INanoServiceResponse",
+                  "/ref/runner/src/interfaces/JsonLikeObject",
+                  "/ref/runner/src/interfaces/ParamsDictionary",
+                  "/ref/runner/src/type-aliases/Average",
+                  "/ref/runner/src/type-aliases/Condition",
+                  "/ref/runner/src/type-aliases/Conditions",
+                  "/ref/runner/src/type-aliases/Config",
+                  "/ref/runner/src/type-aliases/Flow",
+                  "/ref/runner/src/type-aliases/GlobalOptions",
+                  "/ref/runner/src/type-aliases/Inputs",
+                  "/ref/runner/src/type-aliases/Node",
+                  "/ref/runner/src/type-aliases/Properties",
+                  "/ref/runner/src/type-aliases/Targets",
+                  "/ref/runner/src/type-aliases/Trigger",
+                  "/ref/runner/src/type-aliases/TriggerHttp",
+                  "/ref/runner/src/type-aliases/TriggerResponse",
+                  "/ref/runner/src/type-aliases/Triggers"
                 ]
               },
               {
                 "group": "Shared",
                 "pages": [
-                  "/docs/ref/shared/src/README",
-                  "/docs/ref/shared/src/classes/GlobalError",
-                  "/docs/ref/shared/src/classes/GlobalLogger",
-                  "/docs/ref/shared/src/classes/MemoryUsage",
-                  "/docs/ref/shared/src/classes/Metrics",
-                  "/docs/ref/shared/src/classes/NodeBase",
-                  "/docs/ref/shared/src/classes/Trigger",
-                  "/docs/ref/shared/src/type-aliases/ConfigContext",
-                  "/docs/ref/shared/src/type-aliases/Context",
-                  "/docs/ref/shared/src/type-aliases/ErrorContext",
-                  "/docs/ref/shared/src/type-aliases/FunctionContext",
-                  "/docs/ref/shared/src/type-aliases/LoggerContext",
-                  "/docs/ref/shared/src/type-aliases/MetricsType",
-                  "/docs/ref/shared/src/type-aliases/NodeConfigContext",
-                  "/docs/ref/shared/src/type-aliases/RequestContext",
-                  "/docs/ref/shared/src/type-aliases/ResponseContext",
-                  "/docs/ref/shared/src/type-aliases/Step"
+                  "/ref/shared/src/README",
+                  "/ref/shared/src/classes/GlobalError",
+                  "/ref/shared/src/classes/GlobalLogger",
+                  "/ref/shared/src/classes/MemoryUsage",
+                  "/ref/shared/src/classes/Metrics",
+                  "/ref/shared/src/classes/NodeBase",
+                  "/ref/shared/src/classes/Trigger",
+                  "/ref/shared/src/type-aliases/ConfigContext",
+                  "/ref/shared/src/type-aliases/Context",
+                  "/ref/shared/src/type-aliases/ErrorContext",
+                  "/ref/shared/src/type-aliases/FunctionContext",
+                  "/ref/shared/src/type-aliases/LoggerContext",
+                  "/ref/shared/src/type-aliases/MetricsType",
+                  "/ref/shared/src/type-aliases/NodeConfigContext",
+                  "/ref/shared/src/type-aliases/RequestContext",
+                  "/ref/shared/src/type-aliases/ResponseContext",
+                  "/ref/shared/src/type-aliases/Step"
                 ]
               }
             ]
@@ -263,21 +186,11 @@
         "groups": [
           {
             "group": "Resources",
-            "pages": [
-              "o/resources"
-            ]
+            "pages": ["o/resources"]
           },
           {
-            "group": "Community",
-            "pages": [
-              "o/community/index"
-            ]
-          },
-          {
-            "group": "Discover",
-            "pages": [
-              "o/discover/index"
-            ]
+            "group": "Support Us",
+            "pages": ["o/support/index"]
           }
         ]
       }
@@ -352,4 +265,4 @@
       "family": "Space Grotesk"
     }
   }
-}
+} 
