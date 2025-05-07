@@ -2,80 +2,39 @@
 title: Overview
 ---
 
-Welcome to Nanoservice-ts! This framework is designed to help you build modular, scalable, and maintainable backend applications, microservices, and automation workflows with ease using TypeScript.
+# Overview of Nanoservice-ts
 
-Nanoservice-ts empowers developers by providing a structured approach to breaking down complex processes into small, reusable, and independently deployable units called **Nodes**. These Nodes are then orchestrated by declarative **Workflows**, which define the logic flow, data transformation, and interaction between different services and components.
+Welcome to Nanoservice-ts, an open-source framework designed to simplify backend development by enabling developers to implement the **nanoservices architecture** effortlessly. Built with **TypeScript**, this framework helps you create lightweight, modular, and scalable backend systems that adhere to the **Single Responsibility Principle (SRP)**.
 
-## The Core Philosophy: Why Nanoservice-ts?
+## What is Nanoservice-ts?
 
-In today's rapidly evolving technological landscape, backend development often faces challenges such as:
+Nanoservice-ts empowers you to break down complex backend applications into small, independent, and reusable units called nanoservices. Each nanoservice focuses on a single, well-defined task. These nanoservices can then be orchestrated into powerful workflows to implement your business logic.
 
--   **Monolithic Complexity:** Large, tightly coupled applications become difficult to understand, modify, and scale.
--   **Slow Development Cycles:** Changes in one part of a monolith can have unintended consequences elsewhere, leading to extensive testing and slower releases.
--   **Technology Lock-in:** Monoliths can make it hard to adopt new technologies or integrate diverse services.
--   **Scalability Issues:** Scaling individual parts of a monolithic application efficiently can be challenging.
+By combining an intuitive API, programmatic workflow orchestration, and powerful tooling (including a dedicated CLI), Nanoservice-ts allows you to focus on writing business logic while abstracting the complexities of infrastructure, scaling, and resource management.
 
-Nanoservice-ts addresses these challenges by promoting a **nanoservice architecture** at a granular level. Instead of building large microservices, you build even smaller, highly focused "nanoservices" (our Nodes) that do one thing well. This approach offers several key benefits:
+## Core Philosophy
 
--   **Modularity & Reusability:** Nodes are self-contained and can be reused across multiple Workflows and even projects.
--   **Improved Maintainability:** Smaller code units are easier to understand, debug, and maintain.
--   **Enhanced Testability:** Individual Nodes can be tested in isolation, simplifying the testing process.
--   **Faster Development:** Teams can work on different Nodes concurrently, and new features can often be implemented by composing existing Nodes.
--   **Clear Separation of Concerns:** Business logic (in Nodes) is separated from orchestration logic (in Workflows).
--   **Scalability:** While Nanoservice-ts itself runs as a single application process by default, the modular design allows for patterns where specific, high-load workflows or nodes could potentially be scaled independently in more advanced deployment scenarios.
+Modern backend development often suffers from over-engineered solutions, resource inefficiencies, and complex architectures. Nanoservice-ts addresses these pain points by offering:
 
-## Key Components
+*   **Extreme Modularity**: Divide backend logic into highly granular, reusable, single-responsibility units (Nodes) that are easy to manage, test, scale, and debug.
+*   **Developer-Friendly Experience**: Utilize TypeScript-powered APIs, project templates, and a comprehensive Command Line Interface (`nanoctl`) for rapid project setup, Node creation, and Workflow generation.
+*   **Efficiency and Scalability**: Built to support dynamic workflows with containerized execution (optional) and independent scalability for each nanoservice, optimizing resource usage.
+*   **Workflow-Centric Orchestration**: Define and manage the sequence and interaction of nanoservices through declarative Workflow definitions (JSON or programmatic).
+*   **Extensibility**: Easily create custom Nodes to encapsulate any specific functionality or integrate with third-party services.
+*   **Community-Driven**: Collaborate, share, and benefit from a growing library of community-created Nodes and Workflows.
 
-Nanoservice-ts revolves around a few core components:
+With Nanoservice-ts, backend development becomes more modular, predictable, and future-proof, making it ideal for a wide range of applications, from simple APIs to complex, event-driven systems and large-scale enterprise backends.
 
-1.  **Nodes:**
-    -   The fundamental building blocks. Each Node is a TypeScript class responsible for a single, specific task (e.g., fetching data from an API, querying a database, transforming data, sending a notification).
-    -   Nodes have defined input and output schemas, ensuring clear contracts.
-    -   See [Fundamentals: Nodes](./nodes.mdx) for an in-depth explanation.
+## Key Concepts
 
-2.  **Workflows:**
-    -   Declarative JSON definitions that orchestrate the execution of Nodes.
-    -   Workflows define the sequence of steps, how data flows between Nodes, and conditional logic.
-    -   They act as the "glue" that connects various Nodes to achieve a larger business process.
-    -   See [Fundamentals: Workflows](./workflows.mdx) for more details.
+Before diving deeper, let's familiarize ourselves with some core concepts in Nanoservice-ts:
 
-3.  **Triggers:**
-    -   Mechanisms that initiate the execution of a Workflow.
-    -   Common triggers include HTTP requests (for building APIs), scheduled events (for cron-like jobs), or potentially events from message queues.
-    -   Triggers provide the entry point and initial data for a Workflow.
-    -   See [Fundamentals: Triggers](./triggers.mdx) to learn more.
+*   **Nodes**: The smallest functional units, each designed to perform a specific, atomic task within a workflow (e.g., make an API call, query a database, transform data).
+*   **Workflows**: A sequence or graph of interconnected Nodes that collectively achieve a larger piece of business logic. Workflows define how data flows between Nodes and the order of execution.
+*   **Triggers**: Events or conditions that initiate the execution of a Workflow. Triggers can be HTTP requests, scheduled events (cron jobs), messages from a queue, gRPC calls, or custom events.
+*   **Context Object**: A shared object available to all Nodes within a Workflow instance, allowing them to pass data, share state, and access configuration or services.
+*   **`nanoctl` (CLI)**: The command-line tool for creating, managing, and running Nanoservice-ts projects, Nodes, and Workflows.
 
-4.  **`nanoctl` (CLI):**
-    -   The command-line interface for Nanoservice-ts.
-    -   Used to scaffold new projects, generate Nodes and Workflows, and manage your application.
-    -   Simplifies development and enforces project structure conventions.
-    -   See [CLI: Overview](./../cli/overview.mdx).
+This documentation will guide you through installing Nanoservice-ts, understanding its fundamental components, learning various techniques, and exploring practical examples to help you build powerful applications.
 
-5.  **Context (`ctx`):**
-    -   An object passed to each Node during execution.
-    -   Provides access to shared utilities like a logger (`ctx.logger`) and can potentially carry state or configuration through a workflow execution (though direct mutation is often handled by specific context-manipulation nodes).
-
-## How It Fits Together
-
-1.  You **define a Trigger** (e.g., an HTTP endpoint like `/api/users`).
-2.  When the Trigger condition is met (e.g., an HTTP POST request arrives at `/api/users`), it **initiates a specific Workflow**.
-3.  The Workflow **executes a series of Nodes** in the defined order.
-4.  Each Node performs its task, potentially taking input from the trigger or previous Nodes, and producing output.
-5.  Data **flows between Nodes** as specified in the Workflow definition.
-6.  The Workflow can make **conditional decisions** to execute or skip certain Nodes.
-7.  Finally, the Workflow produces an **overall result**, which might be an HTTP response, data stored in a database, or a notification sent.
-
-## Who is Nanoservice-ts For?
-
-Nanoservice-ts is well-suited for:
-
--   Developers building backend APIs and microservices who value modularity and clear separation of concerns.
--   Teams looking to automate complex business processes by orchestrating various internal and external services.
--   Engineers creating data pipelines, ETL jobs, or integration workflows.
--   Anyone who wants to build robust, testable, and maintainable backend systems with TypeScript.
-
-## Getting Started
-
-Ready to dive in? The best way to start is by following our [Installation](./installation.mdx) guide and then moving on to [First Steps](./first-steps.mdx) to build your first Node and Workflow.
-
-We are excited to see what you build with Nanoservice-ts!
+Ready to get started? Head over to the [First Steps](./first-steps) guide!
