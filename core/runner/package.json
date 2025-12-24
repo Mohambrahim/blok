@@ -33,7 +33,7 @@
 	"dependencies": {
 		"@bufbuild/protobuf": "^2.2.3",
 		"@connectrpc/connect": "^2.0.1",
-		"@connectrpc/connect-node": "^2.0.1",
+		"@connectrpc/connect-node": "^2.1.1",
 		"zod": "^3.24.1",
 		"@nanoservice-ts/shared": "workspace:*",
 		"@nanoservice-ts/helper": "workspace:*",
