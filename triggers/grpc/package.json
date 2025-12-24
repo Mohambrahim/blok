@@ -32,7 +32,7 @@
 		"@bufbuild/protobuf": "^2.2.3",
 		"@connectrpc/connect": "^2.0.1",
 		"@connectrpc/connect-fastify": "^2.0.1",
-		"@connectrpc/connect-node": "^2.0.1",
+		"@connectrpc/connect-node": "^2.1.1",
 		"@nanoservice-ts/api-call": "^0.1.29",
 		"@nanoservice-ts/helper": "^0.1.5",
 		"@nanoservice-ts/if-else": "^0.0.30",
